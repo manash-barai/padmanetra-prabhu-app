@@ -8,19 +8,16 @@ import {
   TouchableOpacity,
   Share,
   Alert,
-  Dimensions,
 } from "react-native";
 import { useRoute, useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
-import YoutubePlayer from "react-native-youtube-iframe";
 import { Header } from "../components/Header";
+import { YoutubeVideoPlayer } from "../components/YoutubeVideoPlayer";
 import { COLORS, SHADOWS } from "../constants/colors";
 import { MOCK_VIDEOS, SPIRITUAL_IMAGES } from "../data/mockData";
 import { useAppStore } from "../store/useAppStore";
 
-const { width } = Dimensions.get("window");
-
-const DEFAULT_YOUTUBE_ID = "VPYyqwEh1AU";
+const DEFAULT_YOUTUBE_ID = "jK-7TewoqQ0";
 
 export const VideoDetailsScreen: React.FC = () => {
   const route = useRoute<any>();
@@ -43,9 +40,15 @@ export const VideoDetailsScreen: React.FC = () => {
       likesCount: 1420,
     };
 
-  const youtubeVideoId = route.params?.youtubeId || DEFAULT_YOUTUBE_ID;
+  const videoUrlId = video.videoUrl?.match(/[?&]v=([^&]+)/)?.[1];
+  const youtubeVideoId =
+    route.params?.youtubeId ||
+    video.youtubeId ||
+    videoUrlId ||
+    DEFAULT_YOUTUBE_ID;
 
   const [isPlaying, setIsPlaying] = useState(true);
+  const [playerWidth, setPlayerWidth] = useState(0);
   const [isFollowing, setIsFollowing] = useState(false);
   const [likesCount, setLikesCount] = useState(video.likesCount || 1420);
   const [hasLiked, setHasLiked] = useState(false);
@@ -62,7 +65,7 @@ export const VideoDetailsScreen: React.FC = () => {
   const handleShare = async () => {
     try {
       await Share.share({
-        message: `Watch "${video.title}" by Padmanetra Prabhu: https://www.youtube.com/live/${youtubeVideoId}`,
+        message: `Watch "${video.title}" by Padmanetra Prabhu: https://www.youtube.com/watch?v=${youtubeVideoId}`,
       });
     } catch (e) {
       console.error(e);
@@ -112,15 +115,25 @@ export const VideoDetailsScreen: React.FC = () => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-        {/* Live YouTube Video Player */}
-        <View style={styles.playerContainer}>
-          <YoutubePlayer
-            height={220}
-            width={width}
-            play={isPlaying}
-            videoId={youtubeVideoId}
-            onChangeState={onStateChange}
-          />
+        {/* YouTube Video Player */}
+        <View
+          style={styles.playerContainer}
+          onLayout={(event) => {
+            const nextWidth = Math.round(event.nativeEvent.layout.width);
+            setPlayerWidth((currentWidth) =>
+              currentWidth === nextWidth ? currentWidth : nextWidth,
+            );
+          }}
+        >
+          {playerWidth > 0 && (
+            <YoutubeVideoPlayer
+              height={Math.round((playerWidth * 9) / 16)}
+              width={playerWidth}
+              play={isPlaying}
+              videoId={youtubeVideoId}
+              onChangeState={onStateChange}
+            />
+          )}
         </View>
 
         {/* Video Title */}
@@ -177,7 +190,7 @@ export const VideoDetailsScreen: React.FC = () => {
           <View style={styles.statItem}>
             <Ionicons name="time-outline" size={12} color="#8D6E63" />
             <Text style={styles.statText}>
-              {video.duration === "LIVE" ? "LIVE" : `${video.duration} min`}
+              {video.duration}
             </Text>
           </View>
 
@@ -256,7 +269,8 @@ export const VideoDetailsScreen: React.FC = () => {
               onPress={() =>
                 navigation.replace("VideoDetails", {
                   id: rel.id,
-                  youtubeId: DEFAULT_YOUTUBE_ID,
+                  youtubeId: rel.youtubeId || DEFAULT_YOUTUBE_ID,
+                  videoData: rel,
                 })
               }
             >
@@ -302,11 +316,10 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   playerContainer: {
-    width: width,
-    height: 220,
+    width: "100%",
+    aspectRatio: 16 / 9,
     backgroundColor: "#000000",
-    justifyContent: "center",
-    alignItems: "center",
+    overflow: "hidden",
   },
   titleSection: {
     paddingHorizontal: 16,

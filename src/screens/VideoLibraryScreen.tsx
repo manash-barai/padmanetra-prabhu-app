@@ -25,21 +25,23 @@ const CATEGORIES = [
   "Q&A",
 ];
 
-// আপনার দেওয়া YouTube Live ভিডিও
-const LIVE_VIDEO_ITEM: any = {
-  id: "VPYyqwEh1AU",
-  youtubeId: "VPYyqwEh1AU",
-  title: "Live Session — Padmanetra Prabhu Official",
-  speaker: "Padmanetra Prabhu",
-  venue: "Live Stream",
-  duration: "LIVE",
-  views: "Live",
-  date: "Live Now",
-  category: "Bhagavatam",
-  description: "Watch the live spiritual session by Padmanetra Prabhu.",
-  thumbnail: "https://img.youtube.com/vi/VPYyqwEh1AU/hqdefault.jpg",
-  likesCount: 0,
-};
+const SAMPLE_YOUTUBE_VIDEOS: VideoItem[] = [
+  {
+    id: "youtube_jk7tewoq0",
+    youtubeId: "jK-7TewoqQ0",
+    videoUrl: "https://www.youtube.com/watch?v=jK-7TewoqQ0",
+    title: "Padmanetra Prabhu — YouTube Video",
+    speaker: "Padmanetra Prabhu",
+    venue: "YouTube",
+    duration: "YouTube",
+    views: "YouTube video",
+    date: "Sample video",
+    category: "Bhagavatam",
+    description: "Watch this video on YouTube.",
+    thumbnail: "https://img.youtube.com/vi/jK-7TewoqQ0/hqdefault.jpg",
+    likesCount: 0,
+  },
+];
 
 export const VideoLibraryScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -53,31 +55,31 @@ export const VideoLibraryScreen: React.FC = () => {
   }, [activeCategory, searchQuery]);
 
   const loadVideos = async () => {
+    const matchesSample = (video: VideoItem) => {
+      const normalizedQuery = searchQuery.trim().toLowerCase();
+      const matchesSearch =
+        !normalizedQuery ||
+        `${video.title} ${video.speaker} ${video.description}`
+          .toLowerCase()
+          .includes(normalizedQuery);
+      const matchesCategory =
+        activeCategory === "All" || video.category === activeCategory;
+
+      return matchesSearch && matchesCategory;
+    };
+
     try {
       setLoading(true);
       const data = await apiGetVideos(activeCategory, searchQuery);
-      // লিস্টের একদম শুরুতে আপনার YouTube Live ভিডিওটি যুক্ত করা হলো
-      const matchesSearch =
-        !searchQuery ||
-        LIVE_VIDEO_ITEM.title
-          .toLowerCase()
-          .includes(searchQuery.toLowerCase()) ||
-        LIVE_VIDEO_ITEM.speaker
-          .toLowerCase()
-          .includes(searchQuery.toLowerCase());
-
-      const matchesCategory =
-        activeCategory === "All" || LIVE_VIDEO_ITEM.category === activeCategory;
-
-      if (matchesSearch && matchesCategory) {
-        const filtered = data.filter((v) => v.id !== LIVE_VIDEO_ITEM.id);
-        setVideos([LIVE_VIDEO_ITEM, ...filtered]);
-      } else {
-        setVideos(data);
-      }
+      const sampleVideos = SAMPLE_YOUTUBE_VIDEOS.filter(matchesSample);
+      const existingIds = new Set(sampleVideos.map((video) => video.id));
+      setVideos([
+        ...sampleVideos,
+        ...data.filter((video) => !existingIds.has(video.id)),
+      ]);
     } catch (e) {
       console.error(e);
-      setVideos([LIVE_VIDEO_ITEM]);
+      setVideos(SAMPLE_YOUTUBE_VIDEOS.filter(matchesSample));
     } finally {
       setLoading(false);
     }
@@ -169,14 +171,14 @@ export const VideoLibraryScreen: React.FC = () => {
           </View>
         ) : (
           <View style={styles.videosList}>
-            {videos.map((vid: any) => (
+            {videos.map((vid) => (
               <TouchableOpacity
                 key={vid.id}
                 style={styles.videoCard}
                 onPress={() =>
                   navigation.navigate("VideoDetails", {
                     id: vid.id,
-                    youtubeId: vid.youtubeId || "VPYyqwEh1AU",
+                    youtubeId: vid.youtubeId,
                     videoData: vid,
                   })
                 }
@@ -223,6 +225,9 @@ export const VideoLibraryScreen: React.FC = () => {
                 </TouchableOpacity>
               </TouchableOpacity>
             ))}
+            {videos.length === 0 && (
+              <Text style={styles.emptyText}>No videos found.</Text>
+            )}
           </View>
         )}
       </ScrollView>
@@ -329,6 +334,12 @@ const styles = StyleSheet.create({
   videosList: {
     paddingHorizontal: 16,
     marginTop: 12,
+  },
+  emptyText: {
+    color: "#8D6E63",
+    fontSize: 13,
+    textAlign: "center",
+    paddingVertical: 28,
   },
   videoCard: {
     flexDirection: "row",

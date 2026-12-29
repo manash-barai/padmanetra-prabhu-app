@@ -33,6 +33,7 @@ export interface VideoItem {
   thumbnail: string;
   description: string;
   videoUrl?: string;
+  youtubeId?: string;
   likesCount?: number;
   isBookmarked?: boolean;
 }

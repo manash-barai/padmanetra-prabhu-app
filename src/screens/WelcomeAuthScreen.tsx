@@ -5,9 +5,9 @@ import {
   StyleSheet,
   Image,
   TouchableOpacity,
-  SafeAreaView,
   Dimensions,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 import { COLORS, SHADOWS } from "../constants/colors";
@@ -126,6 +126,16 @@ export const WelcomeAuthScreen: React.FC = () => {
           </TouchableOpacity>
         </View>
 
+        <TouchableOpacity
+          style={styles.browseLibraryButton}
+          onPress={() => navigation.navigate("VideoLibrary")}
+          activeOpacity={0.82}
+        >
+          <Ionicons name="play-circle-outline" size={18} color="#B45309" />
+          <Text style={styles.browseLibraryText}>Browse video library</Text>
+          <Ionicons name="chevron-forward" size={16} color="#A1887F" />
+        </TouchableOpacity>
+
         {/* Privacy Note */}
         <View style={styles.privacyContainer}>
           <Ionicons
@@ -217,6 +227,26 @@ const styles = StyleSheet.create({
   cardsContainer: {
     width: "100%",
     marginVertical: 10,
+  },
+  browseLibraryButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFF9E6",
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: "#FDE68A",
+    paddingVertical: 11,
+    paddingHorizontal: 14,
+    marginBottom: 10,
+  },
+  browseLibraryText: {
+    flex: 1,
+    textAlign: "center",
+    fontSize: 13,
+    fontWeight: "700",
+    color: "#8A3B05",
+    marginHorizontal: 8,
   },
   actionCard: {
     flexDirection: "row",

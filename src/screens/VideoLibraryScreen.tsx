@@ -4,7 +4,6 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  Image,
   TouchableOpacity,
   TextInput,
   ActivityIndicator,
@@ -14,6 +13,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Header } from "../components/Header";
 import { COLORS, SHADOWS } from "../constants/colors";
 import { apiGetVideos } from "../services/apiService";
+import { MOCK_VIDEOS } from "../data/mockData";
 import { VideoItem } from "../types";
 
 const CATEGORIES = [
@@ -23,24 +23,6 @@ const CATEGORIES = [
   "Festival",
   "Seminar",
   "Q&A",
-];
-
-const SAMPLE_YOUTUBE_VIDEOS: VideoItem[] = [
-  {
-    id: "youtube_jk7tewoq0",
-    youtubeId: "jK-7TewoqQ0",
-    videoUrl: "https://www.youtube.com/watch?v=jK-7TewoqQ0",
-    title: "Padmanetra Prabhu — YouTube Video",
-    speaker: "Padmanetra Prabhu",
-    venue: "YouTube",
-    duration: "YouTube",
-    views: "YouTube video",
-    date: "Sample video",
-    category: "Bhagavatam",
-    description: "Watch this video on YouTube.",
-    thumbnail: "https://img.youtube.com/vi/jK-7TewoqQ0/hqdefault.jpg",
-    likesCount: 0,
-  },
 ];
 
 export const VideoLibraryScreen: React.FC = () => {
@@ -71,15 +53,10 @@ export const VideoLibraryScreen: React.FC = () => {
     try {
       setLoading(true);
       const data = await apiGetVideos(activeCategory, searchQuery);
-      const sampleVideos = SAMPLE_YOUTUBE_VIDEOS.filter(matchesSample);
-      const existingIds = new Set(sampleVideos.map((video) => video.id));
-      setVideos([
-        ...sampleVideos,
-        ...data.filter((video) => !existingIds.has(video.id)),
-      ]);
+      setVideos(data);
     } catch (e) {
       console.error(e);
-      setVideos(SAMPLE_YOUTUBE_VIDEOS.filter(matchesSample));
+      setVideos(MOCK_VIDEOS.filter(matchesSample));
     } finally {
       setLoading(false);
     }
@@ -89,7 +66,7 @@ export const VideoLibraryScreen: React.FC = () => {
     <View style={styles.container}>
       <Header
         title="Video Library"
-        subtitle="Padmanetra Prabhu Official"
+        subtitle="Playable YouTube samples"
         showBack
         showSearch
         onSearch={() => {}}
@@ -184,12 +161,8 @@ export const VideoLibraryScreen: React.FC = () => {
                 }
                 activeOpacity={0.88}
               >
-                {/* Thumbnail with duration */}
-                <View style={styles.thumbWrapper}>
-                  <Image
-                    source={{ uri: vid.thumbnail }}
-                    style={styles.thumbnail}
-                  />
+                <View style={styles.videoPreview}>
+                  <Ionicons name="play-circle" size={34} color="#FFFFFF" />
                   <View
                     style={[
                       styles.durationBadge,
@@ -351,17 +324,14 @@ const styles = StyleSheet.create({
     borderColor: "#F3E5D8",
     ...SHADOWS.soft,
   },
-  thumbWrapper: {
+  videoPreview: {
     width: 110,
     height: 75,
     borderRadius: 10,
-    overflow: "hidden",
+    alignItems: "center",
+    justifyContent: "center",
     position: "relative",
-    backgroundColor: "#FFF3E0",
-  },
-  thumbnail: {
-    width: "100%",
-    height: "100%",
+    backgroundColor: "#5D4037",
   },
   durationBadge: {
     position: "absolute",

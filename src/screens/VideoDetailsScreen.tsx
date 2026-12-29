@@ -1,10 +1,9 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
-  Image,
   TouchableOpacity,
   Share,
   Alert,
@@ -14,58 +13,54 @@ import { Ionicons } from "@expo/vector-icons";
 import { Header } from "../components/Header";
 import { YoutubeVideoPlayer } from "../components/YoutubeVideoPlayer";
 import { COLORS, SHADOWS } from "../constants/colors";
-import { MOCK_VIDEOS, SPIRITUAL_IMAGES } from "../data/mockData";
+import { MOCK_VIDEOS } from "../data/mockData";
 import { useAppStore } from "../store/useAppStore";
-
-const DEFAULT_YOUTUBE_ID = "jK-7TewoqQ0";
+import { VideoItem } from "../types";
 
 export const VideoDetailsScreen: React.FC = () => {
   const route = useRoute<any>();
   const navigation = useNavigation<any>();
 
-  const videoId = route.params?.id || DEFAULT_YOUTUBE_ID;
-  const passedVideo = route.params?.videoData;
-  const video = passedVideo ||
-    MOCK_VIDEOS.find((v) => v.id === videoId) || {
-      id: DEFAULT_YOUTUBE_ID,
-      title: "Live Session — Padmanetra Prabhu Official",
-      speaker: "Padmanetra Prabhu",
-      venue: "Live Stream",
-      duration: "LIVE",
-      views: "Live",
-      date: "Live Now",
-      category: "Bhagavatam",
-      description: "Watch the live spiritual session by Padmanetra Prabhu.",
-      thumbnail: `https://img.youtube.com/vi/${DEFAULT_YOUTUBE_ID}/hqdefault.jpg`,
-      likesCount: 1420,
-    };
-
-  const videoUrlId = video.videoUrl?.match(/[?&]v=([^&]+)/)?.[1];
+  const videoId = route.params?.id;
+  const video = (route.params?.videoData as VideoItem | undefined) ||
+    MOCK_VIDEOS.find((item) => item.id === videoId);
   const youtubeVideoId =
     route.params?.youtubeId ||
-    video.youtubeId ||
-    videoUrlId ||
-    DEFAULT_YOUTUBE_ID;
+    video?.youtubeId ||
+    video?.videoUrl?.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^?&/]+)/)?.[1];
 
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [playerWidth, setPlayerWidth] = useState(0);
   const [isFollowing, setIsFollowing] = useState(false);
-  const [likesCount, setLikesCount] = useState(video.likesCount || 1420);
+  const [likesCount, setLikesCount] = useState(video?.likesCount ?? 0);
   const [hasLiked, setHasLiked] = useState(false);
 
-  const isBookmarked = useAppStore((state) => state.isBookmarked(video.id));
+  const isBookmarked = useAppStore((state) =>
+    video ? state.isBookmarked(video.id) : false,
+  );
   const toggleBookmark = useAppStore((state) => state.toggleBookmark);
 
+  useEffect(() => {
+    setIsPlaying(false);
+  }, [youtubeVideoId]);
+
   const onStateChange = useCallback((state: string) => {
-    if (state === "ended") {
+    if (state === "playing") {
+      setIsPlaying(true);
+    } else if (state === "paused" || state === "ended") {
       setIsPlaying(false);
     }
   }, []);
 
   const handleShare = async () => {
+    if (!video || !youtubeVideoId) {
+      Alert.alert("Video unavailable", "There is no playable video to share.");
+      return;
+    }
+
     try {
       await Share.share({
-        message: `Watch "${video.title}" by Padmanetra Prabhu: https://www.youtube.com/watch?v=${youtubeVideoId}`,
+        message: `Watch "${video.title}": https://www.youtube.com/watch?v=${youtubeVideoId}`,
       });
     } catch (e) {
       console.error(e);
@@ -73,6 +68,7 @@ export const VideoDetailsScreen: React.FC = () => {
   };
 
   const handleLikeToggle = () => {
+    if (!video) return;
     if (hasLiked) {
       setLikesCount((prev: number) => prev - 1);
       setHasLiked(false);
@@ -83,17 +79,33 @@ export const VideoDetailsScreen: React.FC = () => {
   };
 
   const handleDownload = () => {
+    if (!video) return;
     Alert.alert(
       "Download Started",
       `"${video.title}" is downloading for offline viewing.`,
     );
   };
 
+  if (!video || !youtubeVideoId) {
+    return (
+      <View style={styles.container}>
+        <Header title="Video Details" showBack />
+        <View style={styles.unavailableContainer}>
+          <Ionicons name="videocam-off-outline" size={40} color="#8D6E63" />
+          <Text style={styles.unavailableTitle}>Video unavailable</Text>
+          <Text style={styles.unavailableMessage}>
+            This item does not have a playable YouTube video.
+          </Text>
+        </View>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
       <Header
         title="Video Details"
-        subtitle="Padmanetra Prabhu Official"
+        subtitle="YouTube sample"
         showBack
         showShare
         onShare={handleShare}
@@ -127,6 +139,7 @@ export const VideoDetailsScreen: React.FC = () => {
         >
           {playerWidth > 0 && (
             <YoutubeVideoPlayer
+              key={youtubeVideoId}
               height={Math.round((playerWidth * 9) / 16)}
               width={playerWidth}
               play={isPlaying}
@@ -143,19 +156,20 @@ export const VideoDetailsScreen: React.FC = () => {
 
         {/* Speaker Row */}
         <View style={styles.speakerRow}>
-          <Image
-            source={{ uri: SPIRITUAL_IMAGES.prabhuPortrait }}
-            style={styles.speakerAvatar}
-          />
+          <View style={styles.speakerAvatar}>
+            <Ionicons name="person" size={18} color="#8D6E63" />
+          </View>
           <View style={styles.speakerTextWrap}>
             <View style={styles.speakerNameRow}>
               <Text style={styles.speakerName}>{video.speaker}</Text>
-              <Ionicons
-                name="checkmark-circle"
-                size={14}
-                color="#D97706"
-                style={{ marginLeft: 4 }}
-              />
+              {video.speakerVerified && (
+                <Ionicons
+                  name="checkmark-circle"
+                  size={14}
+                  color="#D97706"
+                  style={{ marginLeft: 4 }}
+                />
+              )}
             </View>
             <Text style={styles.speakerVenue}>{video.venue}</Text>
           </View>
@@ -262,23 +276,22 @@ export const VideoDetailsScreen: React.FC = () => {
             />
           </View>
 
-          {MOCK_VIDEOS.slice(1, 4).map((rel) => (
+          {MOCK_VIDEOS.filter((item) => item.id !== video.id)
+            .slice(0, 3)
+            .map((rel) => (
             <TouchableOpacity
               key={rel.id}
               style={styles.relatedCard}
               onPress={() =>
                 navigation.replace("VideoDetails", {
                   id: rel.id,
-                  youtubeId: rel.youtubeId || DEFAULT_YOUTUBE_ID,
+                  youtubeId: rel.youtubeId,
                   videoData: rel,
                 })
               }
             >
               <View style={styles.relatedThumbWrapper}>
-                <Image
-                  source={{ uri: rel.thumbnail }}
-                  style={styles.relatedThumb}
-                />
+                <Ionicons name="play-circle" size={28} color="#FFFFFF" />
                 <View style={styles.relatedDurationBadge}>
                   <Text style={styles.relatedDurationText}>{rel.duration}</Text>
                 </View>
@@ -314,6 +327,24 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingBottom: 40,
+  },
+  unavailableContainer: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 32,
+  },
+  unavailableTitle: {
+    color: "#3E2723",
+    fontSize: 18,
+    fontWeight: "800",
+    marginTop: 12,
+  },
+  unavailableMessage: {
+    color: "#8D6E63",
+    fontSize: 13,
+    marginTop: 6,
+    textAlign: "center",
   },
   playerContainer: {
     width: "100%",
@@ -482,13 +513,10 @@ const styles = StyleSheet.create({
     width: 90,
     height: 60,
     borderRadius: 8,
-    overflow: "hidden",
+    alignItems: "center",
+    justifyContent: "center",
     position: "relative",
-    backgroundColor: "#FFF3E0",
-  },
-  relatedThumb: {
-    width: "100%",
-    height: "100%",
+    backgroundColor: "#5D4037",
   },
   relatedDurationBadge: {
     position: "absolute",

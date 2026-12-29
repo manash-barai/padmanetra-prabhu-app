@@ -14,6 +14,7 @@ export const YoutubeVideoPlayer: React.FC<YoutubeVideoPlayerProps> = ({
     height={height}
     videoId={videoId}
     play={play}
+    mute={false}
     onChangeState={onChangeState}
   />
 );

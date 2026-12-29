@@ -30,7 +30,6 @@ export interface VideoItem {
   date: string;           // e.g. '24 July 2026' or '2 days ago'
   duration: string;       // e.g. '48:32'
   category: 'All' | 'Bhagavatam' | 'House Program' | 'Festival' | 'Seminar' | 'Q&A';
-  thumbnail: string;
   description: string;
   videoUrl?: string;
   youtubeId?: string;

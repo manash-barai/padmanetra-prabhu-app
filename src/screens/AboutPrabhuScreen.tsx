@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   View,
   Text,
@@ -8,58 +8,58 @@ import {
   TouchableOpacity,
   Share,
   Dimensions,
-} from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { Ionicons } from '@expo/vector-icons';
-import { Header } from '../components/Header';
-import { QuoteCard } from '../components/QuoteCard';
-import { COLORS, SHADOWS } from '../constants/colors';
-import { SPIRITUAL_IMAGES } from '../data/mockData';
+} from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import { Ionicons } from "@expo/vector-icons";
+import { Header } from "../components/Header";
+import { QuoteCard } from "../components/QuoteCard";
+import { COLORS, SHADOWS } from "../constants/colors";
+import { SPIRITUAL_IMAGES } from "../data/mockData";
 
-const { width } = Dimensions.get('window');
+const { width } = Dimensions.get("window");
 
 const PRABHU_MENU = [
   {
-    id: 'bio',
-    title: 'Biography',
+    id: "bio",
+    title: "Biography",
     desc: "Learn about Prabhu's early life, spiritual background and divine calling.",
-    icon: 'person-outline',
-    route: 'Biography',
+    icon: "person-outline",
+    route: "Biography",
   },
   {
-    id: 'journey',
-    title: 'Journey',
-    desc: 'Explore his spiritual journey, service highlights and key milestones.',
-    icon: 'compass-outline',
-    route: 'Biography',
+    id: "journey",
+    title: "Journey",
+    desc: "Explore his spiritual journey, service highlights and key milestones.",
+    icon: "compass-outline",
+    route: "Biography",
   },
   {
-    id: 'books',
-    title: 'Books',
-    desc: 'Discover books authored by Padmanetra Prabhu.',
-    icon: 'book-outline',
-    route: 'AudioLibrary',
+    id: "books",
+    title: "Books",
+    desc: "Discover books authored by Padmanetra Prabhu.",
+    icon: "book-outline",
+    route: "AudioLibrary",
   },
   {
-    id: 'poems',
-    title: 'Poems',
-    desc: 'Read inspiring poems composed by Prabhu.',
-    icon: 'heart-outline',
-    route: 'PoemDetails',
+    id: "poems",
+    title: "Poems",
+    desc: "Read inspiring poems composed by Prabhu.",
+    icon: "heart-outline",
+    route: "PoemDetails",
   },
   {
-    id: 'achievements',
-    title: 'Achievements',
-    desc: 'Recognitions and achievements in spiritual and social service.',
-    icon: 'trophy-outline',
-    route: 'Biography',
+    id: "achievements",
+    title: "Achievements",
+    desc: "Recognitions and achievements in spiritual and social service.",
+    icon: "trophy-outline",
+    route: "Biography",
   },
   {
-    id: 'gallery',
-    title: 'Gallery',
+    id: "gallery",
+    title: "Gallery",
     desc: "Moments of Prabhu's seva, lectures and divine travels.",
-    icon: 'images-outline',
-    route: 'Gallery',
+    icon: "images-outline",
+    route: "Gallery",
   },
 ];
 
@@ -70,7 +70,7 @@ export const AboutPrabhuScreen: React.FC = () => {
     try {
       await Share.share({
         message:
-          'Learn more about Padmanetra Prabhu (Jala Procharak & Co-Director, ISKCON Mayapur) on the official app: https://padmanetraprabhu.com',
+          "Learn more about Padmanetra Prabhu (Jala Procharak & Co-Director, ISKCON Mayapur) on the official app: https://padmanetraprabhu.com",
       });
     } catch (e) {
       console.error(e);
@@ -94,23 +94,24 @@ export const AboutPrabhuScreen: React.FC = () => {
         {/* Profile Card with Photo & Title */}
         <View style={styles.profileCard}>
           <Image
-            source={{ uri: SPIRITUAL_IMAGES.prabhuPortrait }}
+            source={require("../../assets/img/about_banner.png")}
             style={styles.portraitPhoto}
             resizeMode="cover"
           />
 
-          <View style={styles.profileTextWrap}>
+          {/* <View style={styles.profileTextWrap}>
             <Text style={styles.prabhuName}>Padmanetra Prabhu</Text>
             <Text style={styles.prabhuRole}>
-              Jala Procharak & Co-Director,{'\n'}ISKCON Mayapur
+              Jala Procharak & Co-Director,{"\n"}ISKCON Mayapur
             </Text>
 
             <View style={styles.cardQuoteBox}>
               <Text style={styles.cardQuoteText}>
-                “Dedicated to spreading the message of Krishna Consciousness across the world.”
+                “Dedicated to spreading the message of Krishna Consciousness
+                across the world.”
               </Text>
             </View>
-          </View>
+          </View> */}
         </View>
 
         {/* Menu Items List */}
@@ -149,55 +150,55 @@ export const AboutPrabhuScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FDF8EE',
+    backgroundColor: "#FDF8EE",
   },
   scrollContent: {
     paddingBottom: 40,
   },
   profileCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderRadius: 20,
-    overflow: 'hidden',
+    overflow: "hidden",
     marginHorizontal: 16,
     marginTop: 14,
     borderWidth: 1,
-    borderColor: '#F3E5D8',
+    borderColor: "#F3E5D8",
     ...SHADOWS.soft,
   },
   portraitPhoto: {
-    width: '100%',
+    width: "100%",
     height: 190,
   },
   profileTextWrap: {
     padding: 16,
-    alignItems: 'flex-start',
+    alignItems: "flex-start",
   },
   prabhuName: {
     fontSize: 20,
-    fontWeight: '800',
-    color: '#3E2723',
-    fontFamily: 'serif',
+    fontWeight: "800",
+    color: "#3E2723",
+    fontFamily: "serif",
   },
   prabhuRole: {
     fontSize: 12,
-    fontWeight: '600',
-    color: '#D97706',
+    fontWeight: "600",
+    color: "#D97706",
     marginTop: 4,
     lineHeight: 16,
   },
   cardQuoteBox: {
-    backgroundColor: '#FFFBEB',
+    backgroundColor: "#FFFBEB",
     borderRadius: 12,
     padding: 10,
     marginTop: 10,
     borderLeftWidth: 3,
-    borderLeftColor: '#D97706',
-    width: '100%',
+    borderLeftColor: "#D97706",
+    width: "100%",
   },
   cardQuoteText: {
     fontSize: 11,
-    fontStyle: 'italic',
-    color: '#78350F',
+    fontStyle: "italic",
+    color: "#78350F",
     lineHeight: 16,
   },
   menuContainer: {
@@ -205,23 +206,23 @@ const styles = StyleSheet.create({
     marginTop: 14,
   },
   menuCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#FFFFFF",
     borderRadius: 16,
     padding: 14,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#F3E5D8',
+    borderColor: "#F3E5D8",
     ...SHADOWS.soft,
   },
   menuIconCircle: {
     width: 44,
     height: 44,
     borderRadius: 14,
-    backgroundColor: '#FEF3C7',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#FEF3C7",
+    alignItems: "center",
+    justifyContent: "center",
     marginRight: 12,
   },
   menuTextWrap: {
@@ -230,12 +231,12 @@ const styles = StyleSheet.create({
   },
   menuTitle: {
     fontSize: 14,
-    fontWeight: '800',
-    color: '#3E2723',
+    fontWeight: "800",
+    color: "#3E2723",
   },
   menuDesc: {
     fontSize: 10,
-    color: '#8D6E63',
+    color: "#8D6E63",
     marginTop: 2,
     lineHeight: 14,
   },

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -7,16 +7,16 @@ import {
   Image,
   TouchableOpacity,
   Dimensions,
-} from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { Ionicons } from '@expo/vector-icons';
-import { Header } from '../components/Header';
-import { QuoteCard } from '../components/QuoteCard';
-import { ScreenSwitcherModal } from '../components/ScreenSwitcherModal';
-import { COLORS, SHADOWS } from '../constants/colors';
-import { SPIRITUAL_IMAGES } from '../data/mockData';
+} from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import { Ionicons } from "@expo/vector-icons";
+import { Header } from "../components/Header";
+import { QuoteCard } from "../components/QuoteCard";
+import { ScreenSwitcherModal } from "../components/ScreenSwitcherModal";
+import { COLORS, SHADOWS } from "../constants/colors";
+import { SPIRITUAL_IMAGES } from "../data/mockData";
 
-const { width } = Dimensions.get('window');
+const { width } = Dimensions.get("window");
 
 export const HomeScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -29,9 +29,9 @@ export const HomeScreen: React.FC = () => {
         isHomeHeader
         onOpenMenu={() => setSwitcherVisible(true)}
         showSearch
-        onSearch={() => navigation.navigate('VideoLibrary')}
+        onSearch={() => navigation.navigate("VideoLibrary")}
         showNotification
-        onNotification={() => navigation.navigate('Notifications')}
+        onNotification={() => navigation.navigate("Notifications")}
         rightCustomAction={
           <TouchableOpacity
             style={styles.allScreensBadge}
@@ -49,9 +49,10 @@ export const HomeScreen: React.FC = () => {
         {/* Hero Banner: Today's Bhagavatam Class (Live) */}
         <View style={styles.heroCard}>
           <Image
-            source={{ uri: SPIRITUAL_IMAGES.prabhuLecture }}
+            source={require("../../assets/img/home_banner.png")}
             style={styles.heroImageBg}
           />
+
           <View style={styles.heroGradientOverlay} />
 
           <View style={styles.heroContent}>
@@ -70,7 +71,9 @@ export const HomeScreen: React.FC = () => {
 
             <TouchableOpacity
               style={styles.watchLiveBtn}
-              onPress={() => navigation.navigate('ProgramDetails', { id: 'prog_001' })}
+              onPress={() =>
+                navigation.navigate("ProgramDetails", { id: "prog_001" })
+              }
               activeOpacity={0.88}
             >
               <Ionicons name="play" size={16} color="#FFFFFF" />
@@ -83,53 +86,65 @@ export const HomeScreen: React.FC = () => {
         <View style={styles.categoryGrid}>
           <TouchableOpacity
             style={styles.categoryCol}
-            onPress={() => navigation.navigate('ProgramDetails', { id: 'prog_001' })}
+            onPress={() =>
+              navigation.navigate("ProgramDetails", { id: "prog_001" })
+            }
           >
-            <View style={[styles.categoryCircle, { backgroundColor: '#FEE2E2' }]}>
+            <View
+              style={[styles.categoryCircle, { backgroundColor: "#FEE2E2" }]}
+            >
               <Ionicons name="videocam" size={22} color="#DC2626" />
             </View>
             <Text style={styles.categoryLabel}>Watch Live</Text>
             <Text style={styles.categorySub}>Join Live Classes</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity
+          {/* <TouchableOpacity
             style={styles.categoryCol}
-            onPress={() => navigation.navigate('TodayPrograms')}
+            onPress={() => navigation.navigate("TodayPrograms")}
           >
-            <View style={[styles.categoryCircle, { backgroundColor: '#FEF3C7' }]}>
+            <View
+              style={[styles.categoryCircle, { backgroundColor: "#FEF3C7" }]}
+            >
               <Ionicons name="calendar" size={22} color="#D97706" />
             </View>
             <Text style={styles.categoryLabel}>Programs</Text>
             <Text style={styles.categorySub}>View Schedule</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
 
-          <TouchableOpacity
+          {/* <TouchableOpacity
             style={styles.categoryCol}
-            onPress={() => navigation.navigate('AboutPrabhu')}
+            onPress={() => navigation.navigate("AboutPrabhu")}
           >
-            <View style={[styles.categoryCircle, { backgroundColor: '#EDE9FE' }]}>
+            <View
+              style={[styles.categoryCircle, { backgroundColor: "#EDE9FE" }]}
+            >
               <Ionicons name="book" size={22} color="#7C3AED" />
             </View>
             <Text style={styles.categoryLabel}>Books</Text>
             <Text style={styles.categorySub}>Read & Download</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
 
-          <TouchableOpacity
+          {/* <TouchableOpacity
             style={styles.categoryCol}
-            onPress={() => navigation.navigate('AudioLibrary')}
+            onPress={() => navigation.navigate("AudioLibrary")}
           >
-            <View style={[styles.categoryCircle, { backgroundColor: '#E0F2FE' }]}>
+            <View
+              style={[styles.categoryCircle, { backgroundColor: "#E0F2FE" }]}
+            >
               <Ionicons name="headset" size={22} color="#0284C7" />
             </View>
             <Text style={styles.categoryLabel}>Audio</Text>
             <Text style={styles.categorySub}>Listen Anytime</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
 
           <TouchableOpacity
             style={styles.categoryCol}
-            onPress={() => navigation.navigate('VideoLibrary')}
+            onPress={() => navigation.navigate("VideoLibrary")}
           >
-            <View style={[styles.categoryCircle, { backgroundColor: '#FFEDD5' }]}>
+            <View
+              style={[styles.categoryCircle, { backgroundColor: "#FFEDD5" }]}
+            >
               <Ionicons name="play-circle" size={22} color="#EA580C" />
             </View>
             <Text style={styles.categoryLabel}>Videos</Text>
@@ -138,9 +153,11 @@ export const HomeScreen: React.FC = () => {
 
           <TouchableOpacity
             style={styles.categoryCol}
-            onPress={() => navigation.navigate('Gallery')}
+            onPress={() => navigation.navigate("Gallery")}
           >
-            <View style={[styles.categoryCircle, { backgroundColor: '#FCE7F3' }]}>
+            <View
+              style={[styles.categoryCircle, { backgroundColor: "#FCE7F3" }]}
+            >
               <Ionicons name="images" size={22} color="#DB2777" />
             </View>
             <Text style={styles.categoryLabel}>Gallery</Text>
@@ -151,7 +168,9 @@ export const HomeScreen: React.FC = () => {
         {/* Today's Schedule Section */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Today's Schedule</Text>
-          <TouchableOpacity onPress={() => navigation.navigate('TodayPrograms')}>
+          <TouchableOpacity
+            onPress={() => navigation.navigate("TodayPrograms")}
+          >
             <Text style={styles.viewAllText}>View All &gt;</Text>
           </TouchableOpacity>
         </View>
@@ -161,7 +180,9 @@ export const HomeScreen: React.FC = () => {
           {/* Morning (LIVE) */}
           <TouchableOpacity
             style={styles.scheduleCard}
-            onPress={() => navigation.navigate('ProgramDetails', { id: 'prog_001' })}
+            onPress={() =>
+              navigation.navigate("ProgramDetails", { id: "prog_001" })
+            }
           >
             <View style={styles.scheduleCardHeader}>
               <Ionicons name="sunny-outline" size={16} color="#D97706" />
@@ -185,7 +206,9 @@ export const HomeScreen: React.FC = () => {
           {/* Afternoon */}
           <TouchableOpacity
             style={styles.scheduleCard}
-            onPress={() => navigation.navigate('ProgramDetails', { id: 'prog_002' })}
+            onPress={() =>
+              navigation.navigate("ProgramDetails", { id: "prog_002" })
+            }
           >
             <View style={styles.scheduleCardHeader}>
               <Ionicons name="home-outline" size={16} color="#D97706" />
@@ -206,7 +229,9 @@ export const HomeScreen: React.FC = () => {
           {/* Evening */}
           <TouchableOpacity
             style={styles.scheduleCard}
-            onPress={() => navigation.navigate('ProgramDetails', { id: 'prog_003' })}
+            onPress={() =>
+              navigation.navigate("ProgramDetails", { id: "prog_003" })
+            }
           >
             <View style={styles.scheduleCardHeader}>
               <Ionicons name="moon-outline" size={16} color="#7C3AED" />
@@ -240,7 +265,9 @@ export const HomeScreen: React.FC = () => {
           {/* Latest Video Card */}
           <TouchableOpacity
             style={styles.highlightCard}
-            onPress={() => navigation.navigate('VideoDetails', { id: 'vid_001' })}
+            onPress={() =>
+              navigation.navigate("VideoDetails", { id: "vid_001" })
+            }
           >
             <View style={styles.highlightHeader}>
               <Text style={styles.highlightCategory}>Latest Video</Text>
@@ -264,13 +291,18 @@ export const HomeScreen: React.FC = () => {
           {/* Latest Poem Card */}
           <TouchableOpacity
             style={styles.highlightCard}
-            onPress={() => navigation.navigate('PoemDetails')}
+            onPress={() => navigation.navigate("PoemDetails")}
           >
             <View style={styles.highlightHeader}>
               <Text style={styles.highlightCategory}>Latest Poem</Text>
               <Text style={styles.highlightViewAll}>View All</Text>
             </View>
-            <View style={[styles.highlightImageWrapper, { backgroundColor: '#FEF3C7' }]}>
+            <View
+              style={[
+                styles.highlightImageWrapper,
+                { backgroundColor: "#FEF3C7" },
+              ]}
+            >
               <Image
                 source={{ uri: SPIRITUAL_IMAGES.krishnaArt }}
                 style={styles.highlightThumb}
@@ -285,13 +317,18 @@ export const HomeScreen: React.FC = () => {
           {/* Latest Book Card */}
           <TouchableOpacity
             style={styles.highlightCard}
-            onPress={() => navigation.navigate('AboutPrabhu')}
+            onPress={() => navigation.navigate("AboutPrabhu")}
           >
             <View style={styles.highlightHeader}>
               <Text style={styles.highlightCategory}>Latest Book</Text>
               <Text style={styles.highlightViewAll}>View All</Text>
             </View>
-            <View style={[styles.highlightImageWrapper, { backgroundColor: '#E0E7FF' }]}>
+            <View
+              style={[
+                styles.highlightImageWrapper,
+                { backgroundColor: "#E0E7FF" },
+              ]}
+            >
               <Image
                 source={{ uri: SPIRITUAL_IMAGES.gitaBook }}
                 style={styles.highlightThumb}
@@ -306,13 +343,20 @@ export const HomeScreen: React.FC = () => {
           {/* Upcoming Festival Card */}
           <TouchableOpacity
             style={styles.highlightCard}
-            onPress={() => navigation.navigate('AlbumDetails', { id: 'alb_001' })}
+            onPress={() =>
+              navigation.navigate("AlbumDetails", { id: "alb_001" })
+            }
           >
             <View style={styles.highlightHeader}>
               <Text style={styles.highlightCategory}>Upcoming Festival</Text>
               <Text style={styles.highlightViewAll}>View All</Text>
             </View>
-            <View style={[styles.highlightImageWrapper, { backgroundColor: '#FCE7F3' }]}>
+            <View
+              style={[
+                styles.highlightImageWrapper,
+                { backgroundColor: "#FCE7F3" },
+              ]}
+            >
               <Image
                 source={{ uri: SPIRITUAL_IMAGES.deities }}
                 style={styles.highlightThumb}
@@ -337,13 +381,20 @@ export const HomeScreen: React.FC = () => {
             <View style={styles.festivalDateRow}>
               <Ionicons name="calendar-outline" size={12} color="#8D6E63" />
               <Text style={styles.festivalDate}>15 August 2024</Text>
-              <Ionicons name="location-outline" size={12} color="#8D6E63" style={{ marginLeft: 6 }} />
-              <Text style={styles.festivalDate} numberOfLines={1}>Sri Mayapur Dham</Text>
+              <Ionicons
+                name="location-outline"
+                size={12}
+                color="#8D6E63"
+                style={{ marginLeft: 6 }}
+              />
+              <Text style={styles.festivalDate} numberOfLines={1}>
+                Sri Mayapur Dham
+              </Text>
             </View>
           </View>
           <TouchableOpacity
             style={styles.festivalViewBtn}
-            onPress={() => navigation.navigate('TodayPrograms')}
+            onPress={() => navigation.navigate("TodayPrograms")}
           >
             <Text style={styles.festivalViewText}>View Details &gt;</Text>
             <Text style={styles.secureSmallText}>🔒 100% Secure Donation</Text>
@@ -351,7 +402,7 @@ export const HomeScreen: React.FC = () => {
         </View>
 
         {/* Donation Seva Banner */}
-        <View style={styles.donationCard}>
+        {/* <View style={styles.donationCard}>
           <View style={styles.donationHands}>
             <Ionicons name="heart" size={26} color="#DC2626" />
           </View>
@@ -360,18 +411,19 @@ export const HomeScreen: React.FC = () => {
               Support the Mission of Krishna Consciousness
             </Text>
             <Text style={styles.donationDesc}>
-              Your contribution helps in preaching, book distribution, festivals, and seva activities.
+              Your contribution helps in preaching, book distribution,
+              festivals, and seva activities.
             </Text>
           </View>
           <TouchableOpacity
             style={styles.donateBtn}
-            onPress={() => navigation.navigate('Donation')}
+            onPress={() => navigation.navigate("Donation")}
           >
             <Ionicons name="heart-outline" size={14} color="#FFFFFF" />
             <Text style={styles.donateBtnText}>Donate Now</Text>
             <Text style={styles.secureText}>🔒 100% Secure</Text>
           </TouchableOpacity>
-        </View>
+        </View> */}
       </ScrollView>
 
       {/* Screen Switcher Modal */}
@@ -387,10 +439,10 @@ export const HomeScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FDF8EE',
+    backgroundColor: "#FDF8EE",
   },
   allScreensBadge: {
-    backgroundColor: 'rgba(255,255,255,0.25)',
+    backgroundColor: "rgba(255,255,255,0.25)",
     padding: 6,
     borderRadius: 8,
     marginLeft: 6,
@@ -403,171 +455,171 @@ const styles = StyleSheet.create({
     marginTop: 14,
     height: 190,
     borderRadius: 20,
-    overflow: 'hidden',
-    position: 'relative',
+    overflow: "hidden",
+    position: "relative",
     ...SHADOWS.medium,
   },
   heroImageBg: {
-    width: '100%',
-    height: '100%',
-    position: 'absolute',
+    width: "100%",
+    height: "100%",
+    position: "absolute",
   },
   heroGradientOverlay: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(62, 39, 35, 0.65)',
+    backgroundColor: "rgba(62, 39, 35, 0.65)",
   },
   heroContent: {
     padding: 16,
-    justifyContent: 'center',
-    height: '100%',
+    justifyContent: "center",
+    height: "100%",
   },
   heroCategory: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#FFE0B2',
+    fontWeight: "600",
+    color: "#FFE0B2",
   },
   heroTitle: {
     fontSize: 22,
-    fontWeight: '800',
-    color: '#FFFFFF',
-    fontFamily: 'serif',
+    fontWeight: "800",
+    color: "#FFFFFF",
+    fontFamily: "serif",
     marginTop: 2,
   },
   heroMetaRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginTop: 4,
   },
   heroMetaText: {
     fontSize: 12,
-    color: '#FFE0B2',
+    color: "#FFE0B2",
     marginLeft: 6,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   watchLiveBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#E65100',
-    alignSelf: 'flex-start',
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#E65100",
+    alignSelf: "flex-start",
     paddingVertical: 8,
     paddingHorizontal: 14,
     borderRadius: 20,
     marginTop: 12,
   },
   watchLiveText: {
-    color: '#FFFFFF',
+    color: "#FFFFFF",
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: "700",
     marginLeft: 6,
   },
   categoryGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
     paddingHorizontal: 16,
     marginTop: 16,
   },
   categoryCol: {
     width: (width - 64) / 3,
-    alignItems: 'center',
+    alignItems: "center",
     marginBottom: 14,
   },
   categoryCircle: {
     width: 52,
     height: 52,
     borderRadius: 26,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     marginBottom: 6,
   },
   categoryLabel: {
     fontSize: 12,
-    fontWeight: '700',
-    color: '#3E2723',
-    textAlign: 'center',
+    fontWeight: "700",
+    color: "#3E2723",
+    textAlign: "center",
   },
   categorySub: {
     fontSize: 9,
-    color: '#8D6E63',
-    textAlign: 'center',
+    color: "#8D6E63",
+    textAlign: "center",
     marginTop: 1,
   },
   sectionHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingHorizontal: 16,
     marginTop: 12,
     marginBottom: 8,
   },
   sectionTitle: {
     fontSize: 16,
-    fontWeight: '800',
-    color: '#3E2723',
+    fontWeight: "800",
+    color: "#3E2723",
   },
   viewAllText: {
     fontSize: 12,
-    fontWeight: '700',
-    color: '#D97706',
+    fontWeight: "700",
+    color: "#D97706",
   },
   scheduleCardsRow: {
-    flexDirection: 'row',
+    flexDirection: "row",
     paddingHorizontal: 12,
-    justifyContent: 'space-between',
+    justifyContent: "space-between",
   },
   scheduleCard: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderRadius: 14,
     padding: 10,
     marginHorizontal: 4,
     borderWidth: 1,
-    borderColor: '#F3E5D8',
+    borderColor: "#F3E5D8",
     ...SHADOWS.soft,
   },
   scheduleCardHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginBottom: 4,
   },
   scheduleTimePeriod: {
     fontSize: 11,
-    fontWeight: '700',
-    color: '#5D4037',
+    fontWeight: "700",
+    color: "#5D4037",
     marginLeft: 4,
     flex: 1,
   },
   livePill: {
-    backgroundColor: '#DC2626',
+    backgroundColor: "#DC2626",
     borderRadius: 6,
     paddingHorizontal: 4,
     paddingVertical: 1,
   },
   livePillText: {
-    color: '#FFFFFF',
+    color: "#FFFFFF",
     fontSize: 8,
-    fontWeight: '800',
+    fontWeight: "800",
   },
   scheduleHours: {
     fontSize: 10,
-    color: '#8D6E63',
-    fontWeight: '600',
+    color: "#8D6E63",
+    fontWeight: "600",
     marginTop: 2,
   },
   scheduleEventName: {
     fontSize: 11,
-    fontWeight: '700',
-    color: '#3E2723',
+    fontWeight: "700",
+    color: "#3E2723",
     marginTop: 3,
   },
   scheduleVenueRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginTop: 3,
   },
   scheduleVenueText: {
     fontSize: 9,
-    color: '#8D6E63',
+    color: "#8D6E63",
     marginLeft: 3,
     flex: 1,
   },
@@ -577,77 +629,77 @@ const styles = StyleSheet.create({
   },
   highlightCard: {
     width: 140,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderRadius: 14,
     padding: 10,
     marginRight: 10,
     borderWidth: 1,
-    borderColor: '#F3E5D8',
+    borderColor: "#F3E5D8",
     ...SHADOWS.soft,
   },
   highlightHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 6,
   },
   highlightCategory: {
     fontSize: 10,
-    fontWeight: '700',
-    color: '#3E2723',
+    fontWeight: "700",
+    color: "#3E2723",
   },
   highlightViewAll: {
     fontSize: 9,
-    color: '#D97706',
-    fontWeight: '600',
+    color: "#D97706",
+    fontWeight: "600",
   },
   highlightImageWrapper: {
-    width: '100%',
+    width: "100%",
     height: 80,
     borderRadius: 8,
-    overflow: 'hidden',
-    position: 'relative',
-    backgroundColor: '#FFF3E0',
+    overflow: "hidden",
+    position: "relative",
+    backgroundColor: "#FFF3E0",
   },
   highlightThumb: {
-    width: '100%',
-    height: '100%',
+    width: "100%",
+    height: "100%",
   },
   durationBadge: {
-    position: 'absolute',
+    position: "absolute",
     bottom: 4,
     right: 4,
-    backgroundColor: 'rgba(0,0,0,0.7)',
+    backgroundColor: "rgba(0,0,0,0.7)",
     borderRadius: 4,
     paddingHorizontal: 4,
     paddingVertical: 1,
   },
   durationText: {
-    color: '#FFFFFF',
+    color: "#FFFFFF",
     fontSize: 8,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   highlightTitle: {
     fontSize: 11,
-    fontWeight: '700',
-    color: '#3E2723',
+    fontWeight: "700",
+    color: "#3E2723",
     marginTop: 6,
   },
   highlightSub: {
     fontSize: 9,
-    color: '#8D6E63',
+    color: "#8D6E63",
     marginTop: 2,
   },
   festivalBannerCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#FFFDF9',
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#FFFDF9",
     borderRadius: 16,
     padding: 12,
     marginHorizontal: 16,
     marginTop: 14,
     borderWidth: 1,
-    borderColor: '#FDE68A',
+    borderColor: "#FDE68A",
     ...SHADOWS.soft,
   },
   festivalThumb: {
@@ -661,56 +713,56 @@ const styles = StyleSheet.create({
   },
   festivalCategory: {
     fontSize: 10,
-    fontWeight: '700',
-    color: '#D97706',
+    fontWeight: "700",
+    color: "#D97706",
   },
   festivalTitle: {
     fontSize: 14,
-    fontWeight: '800',
-    color: '#3E2723',
+    fontWeight: "800",
+    color: "#3E2723",
   },
   festivalDateRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginTop: 2,
   },
   festivalDate: {
     fontSize: 9,
-    color: '#8D6E63',
+    color: "#8D6E63",
     marginLeft: 2,
   },
   festivalViewBtn: {
-    alignItems: 'flex-end',
+    alignItems: "flex-end",
   },
   festivalViewText: {
     fontSize: 11,
-    fontWeight: '700',
-    color: '#D97706',
+    fontWeight: "700",
+    color: "#D97706",
   },
   secureSmallText: {
     fontSize: 8,
-    color: '#059669',
+    color: "#059669",
     marginTop: 4,
   },
   donationCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#FFF3E0',
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#FFF3E0",
     borderRadius: 16,
     padding: 14,
     marginHorizontal: 16,
     marginTop: 14,
     borderWidth: 1,
-    borderColor: '#FFCC80',
+    borderColor: "#FFCC80",
     ...SHADOWS.soft,
   },
   donationHands: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#FEE2E2',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#FEE2E2",
+    alignItems: "center",
+    justifyContent: "center",
     marginRight: 10,
   },
   donationContent: {
@@ -718,30 +770,30 @@ const styles = StyleSheet.create({
   },
   donationTitle: {
     fontSize: 12,
-    fontWeight: '800',
-    color: '#BF360C',
+    fontWeight: "800",
+    color: "#BF360C",
   },
   donationDesc: {
     fontSize: 10,
-    color: '#6B4E3D',
+    color: "#6B4E3D",
     marginTop: 2,
     lineHeight: 14,
   },
   donateBtn: {
-    backgroundColor: '#E65100',
+    backgroundColor: "#E65100",
     paddingVertical: 8,
     paddingHorizontal: 12,
     borderRadius: 14,
-    alignItems: 'center',
+    alignItems: "center",
     marginLeft: 8,
   },
   donateBtnText: {
-    color: '#FFFFFF',
+    color: "#FFFFFF",
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   secureText: {
-    color: '#FFE0B2',
+    color: "#FFE0B2",
     fontSize: 7,
     marginTop: 2,
   },
